@@ -101,6 +101,13 @@
       margin-bottom: 35px;
     }
 
+    .cover-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
     .cover-badge {
       display: inline-block;
       border: 2px solid var(--border-color);
@@ -191,6 +198,45 @@
       white-space: nowrap;
     }
 
+    /* ================= 模組 02：字母表 ================= */
+    .letter-table {
+      table-layout: fixed;
+      margin-bottom: 18px;
+    }
+
+    .letter-table th,
+    .letter-table td {
+      text-align: center;
+      padding: 10px 2px;
+    }
+
+    .letter-table th {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      letter-spacing: 0;
+    }
+
+    .letter-table td.arrow {
+      font-family: var(--font-mono);
+      font-weight: bold;
+      color: var(--accent-red);
+      font-size: 1.7rem;
+      line-height: 1.2;
+      background: #fcfbf9;
+    }
+
+    .legend-table td {
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .legend-table .arrow-cell {
+      font-family: var(--font-mono);
+      font-weight: bold;
+      color: var(--accent-red);
+      font-size: 1.5rem;
+    }
+
     /* 線上快速工具 */
     .interactive-tool {
       background: #f0ede6;
@@ -233,6 +279,18 @@
       flex-grow: 1;
     }
 
+    @media (max-width: 640px) {
+      .page {
+        padding: 40px 20px;
+      }
+      .letter-table th {
+        font-size: 0.85rem;
+      }
+      .letter-table td.arrow {
+        font-size: 1.15rem;
+      }
+    }
+
     /* 列印專屬配置 */
     @media print {
       body {
@@ -245,7 +303,7 @@
         box-shadow: none;
         padding: 40px;
         min-height: 100vh;
-        page-break-after: always; /* 自動將封面與內容分為兩頁 */
+        page-break-after: always; /* 自動將封面與內容分為各頁 */
       }
       .cover-page {
         border: 4px double #000;
@@ -276,9 +334,10 @@
     <div class="cover-body">
       <h1 class="cover-title">應急拆彈排查手冊<br><span style="font-size: 1.6rem; font-weight: normal;">BOMB DEFUSAL MANUAL</span></h1>
       <p class="cover-subtitle">標準處置作業程序 (SOP) - 現場特勤專用</p>
-      
-      <div class="cover-badge">
-        MODULE 01: SERIAL WIRES DISARMAMENT
+
+      <div class="cover-badges">
+        <div class="cover-badge">MODULE 01: SERIAL WIRES DISARMAMENT</div>
+        <div class="cover-badge">MODULE 02: LETTER BUTTON SEQUENCE</div>
       </div>
     </div>
 
@@ -294,7 +353,7 @@
     </div>
   </div>
 
-  <!-- ================= 內容頁 ================= -->
+  <!-- ================= 內容頁：模組 01 ================= -->
   <div class="page">
     <div class="manual-header">
       <h2>模組 01：序列號線路排除程序</h2>
@@ -305,7 +364,7 @@
       <strong>【操作守則與違規處分】</strong><br>
       1. 讀取 LCD 顯示之 <strong>6 碼序號</strong>。<br>
       2. 由上而下依序檢查下列條件，<strong>僅執行第一條完全符合的指令</strong>。<br>
-      3. 將該規則指示的電線<strong>全數剪斷／拔開</strong>即可成功排除。<br>
+      3. 將該規則指示的電線<strong>全數剪斷／拔開</strong>，即可完成本模組並進入<strong>模組 02</strong>。<br>
       4. <strong>失誤處分</strong>：剪斷非指定線路即記 1 次失誤（亮紅燈、扣除 20 秒並加快倒數）；<strong>累積滿 3 次失誤立即引爆！</strong>
     </div>
 
@@ -356,6 +415,59 @@
     </div>
   </div>
 
+  <!-- ================= 內容頁：模組 02 ================= -->
+  <div class="page">
+    <div class="manual-header">
+      <h2>模組 02：字母按鈕排除程序</h2>
+      <div class="meta">DOC REF: EOD-MOD-02-BUTTONS // VERSION 1.0</div>
+    </div>
+
+    <div class="alert-box">
+      <strong>【操作守則與違規處分】</strong><br>
+      1. 完成模組 01 後，LCD 會改為顯示<strong>隨機英文字母</strong>（A–Z），共 <strong>4 個回合</strong>。<br>
+      2. 第 1 回合顯示 <strong>1 個</strong>字母，第 2 回合 <strong>2 個</strong>，第 3 回合 <strong>3 個</strong>，第 4 回合 <strong>4 個</strong>。<br>
+      3. 對照下方字母表，找出每個字母的<strong>方向箭頭</strong>，並依字母<strong>由左至右的順序</strong>按下對應按鈕：<strong>← 左鈕、↓ 中鈕、→ 右鈕</strong>。<br>
+      4. 該回合全部按對即進入下一回合；<strong>4 個回合全數完成</strong>才算成功拆除。<br>
+      5. <strong>失誤處分</strong>：按錯按鈕記 1 次失誤（亮紅燈、扣除 20 秒並加快倒數），且<strong>該回合須從第一個字母重新按起</strong>；失誤次數與模組 01 共用，<strong>累積滿 3 次立即引爆！</strong>
+    </div>
+
+    <table class="letter-table">
+      <thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th></tr></thead>
+      <tbody><tr><td class="arrow">←</td><td class="arrow">↓</td><td class="arrow">→</td><td class="arrow">→</td><td class="arrow">←</td><td class="arrow">↓</td><td class="arrow">←</td><td class="arrow">→</td><td class="arrow">↓</td><td class="arrow">↓</td><td class="arrow">←</td><td class="arrow">→</td><td class="arrow">←</td></tr></tbody>
+    </table>
+
+    <table class="letter-table">
+      <thead><tr><th>N</th><th>O</th><th>P</th><th>Q</th><th>R</th><th>S</th><th>T</th><th>U</th><th>V</th><th>W</th><th>X</th><th>Y</th><th>Z</th></tr></thead>
+      <tbody><tr><td class="arrow">↓</td><td class="arrow">→</td><td class="arrow">←</td><td class="arrow">→</td><td class="arrow">↓</td><td class="arrow">↓</td><td class="arrow">←</td><td class="arrow">→</td><td class="arrow">←</td><td class="arrow">↓</td><td class="arrow">→</td><td class="arrow">↓</td><td class="arrow">←</td></tr></tbody>
+    </table>
+
+    <table class="legend-table">
+      <thead>
+        <tr>
+          <th style="width: 33.3%; text-align: center;">箭頭</th>
+          <th style="width: 33.3%; text-align: center;">箭頭</th>
+          <th style="width: 33.4%; text-align: center;">箭頭</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="arrow-cell">←</span>　按<strong>左</strong>鈕</td>
+          <td><span class="arrow-cell">↓</span>　按<strong>中</strong>鈕</td>
+          <td><span class="arrow-cell">→</span>　按<strong>右</strong>鈕</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 輔助專家快速查核工具 (列印時自動隱藏) -->
+    <div class="interactive-tool">
+      <h3>🔍 線上手冊快查工具（輸入 LCD 上的字母測試，最多 4 個）</h3>
+      <div class="input-group">
+        <input type="text" id="letterInput" maxlength="4" placeholder="例如: KQB" oninput="solveLetters()">
+        <div class="result" id="letterResult">請輸入 LCD 上顯示的字母...</div>
+      </div>
+    </div>
+  </div>
+
   <script>
     function solveSerial() {
       const input = document.getElementById('serialInput').value.trim().toUpperCase();
@@ -388,24 +500,49 @@
       const isLastDigitOdd = isDigit && (parseInt(lastChar, 10) % 2 !== 0);
 
       let matchedRule = 5;
-      let targetWires = "D6、D7";
+      let targetWires = "5、6";
 
       if (hasVowel && isLastDigitEven) {
         matchedRule = 1;
-        targetWires = "D2、D4、D6";
+        targetWires = "1、3、5";
       } else if (hasVowel && isLastDigitOdd) {
         matchedRule = 2;
-        targetWires = "D3、D5、D7";
+        targetWires = "2、4、6";
       } else if (!hasVowel && has7or8) {
         matchedRule = 3;
-        targetWires = "D2、D5";
+        targetWires = "1、4";
       } else if (!hasVowel && digitSum > 15) {
         matchedRule = 4;
-        targetWires = "D3、D4";
+        targetWires = "2、3";
       }
 
       resultDiv.style.color = "#b32d2e";
-      resultDiv.innerHTML = `符合 <strong>第 ${matchedRule} 條</strong> 規則 ➔ 剪斷 <strong style="font-size:1.15rem; font-family:monospace;">${targetWires}</strong>`;
+      resultDiv.innerHTML = `符合 <strong>第 ${matchedRule} 條</strong> 規則 ➔ 剪斷電線 <strong style="font-size:1.15rem; font-family:monospace;">${targetWires}</strong>`;
+    }
+
+    // 模組 02：字母 A–Z 對應方向 (L=←左 D=↓中 R=→右)，需與 Arduino 程式裡的 dirMap 一致
+    const DIR_MAP = "LDRRLDLRDDLRLDRLRDDLRLDRDL";
+    const ARROWS = { L: "←", D: "↓", R: "→" };
+    const BUTTON_NAMES = { L: "左", D: "中", R: "右" };
+
+    function solveLetters() {
+      const input = document.getElementById('letterInput').value.trim().toUpperCase().replace(/[^A-Z]/g, '');
+      const resultDiv = document.getElementById('letterResult');
+
+      if (input.length === 0) {
+        resultDiv.style.color = "#666";
+        resultDiv.innerHTML = "請輸入 LCD 上顯示的字母...";
+        return;
+      }
+
+      const parts = [];
+      for (const ch of input) {
+        const d = DIR_MAP[ch.charCodeAt(0) - 65];
+        parts.push(`<span style="font-family:monospace;">${ch}</span> <span style="font-size:1.3rem; font-family:monospace;">${ARROWS[d]}</span> ${BUTTON_NAMES[d]}`);
+      }
+
+      resultDiv.style.color = "#b32d2e";
+      resultDiv.innerHTML = parts.join('　➔　');
     }
   </script>
 </body>
